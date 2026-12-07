@@ -24,7 +24,7 @@ func main() {
 	case "add":
 		handleAddCommand(args)
 	case "list":
-		fmt.Println("Comando 'list' listo para implementar")
+		handleListCommand(args)
 	case "update":
 		fmt.Println("Comando 'update' listo para implementar")
 	case "delete":

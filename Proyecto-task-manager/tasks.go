@@ -6,7 +6,6 @@ import (
 	"time"
 )
 
-
 func nextTaskID(tasks []Task) int {
 	maxID := 0
 	for _, task := range tasks {
@@ -16,7 +15,6 @@ func nextTaskID(tasks []Task) int {
 	}
 	return maxID + 1
 }
-
 
 func addTask(description string) (int, error) {
 	if description == "" {
@@ -61,4 +59,60 @@ func handleAddCommand(args []string) {
 	}
 
 	fmt.Printf("Task added successfully (ID: %d)\n", id)
+}
+
+
+func filterTasksByStatus(tasks []Task, status string) []Task {
+	if status == "" {
+		return tasks
+	}
+
+	filtered := []Task{}
+	for _, task := range tasks {
+		if task.Status == status {
+			filtered = append(filtered, task)
+		}
+	}
+	return filtered
+}
+
+func isValidStatus(status string) bool {
+	return status == "todo" || status == "in-progress" || status == "done"
+}
+
+func handleListCommand(args []string) {
+	statusFilter := ""
+	if len(args) > 0 {
+		statusFilter = args[0]
+		if !isValidStatus(statusFilter) {
+			fmt.Printf("Error: estado inválido '%s'. Usa: todo, in-progress o done.\n", statusFilter)
+			return
+		}
+	}
+
+	tasks, err := loadTasks()
+	if err != nil {
+		fmt.Printf("Error al leer las tareas: %v\n", err)
+		return
+	}
+
+	result := filterTasksByStatus(tasks, statusFilter)
+	if len(result) == 0 {
+		if statusFilter == "" {
+			fmt.Println("No hay tareas registradas.")
+		} else {
+			fmt.Printf("No hay tareas con estado '%s'.\n", statusFilter)
+		}
+		return
+	}
+
+	for _, t := range result {
+		fmt.Printf("[%d] (%s) %s | Creada: %s | Actualizada: %s\n",
+			t.ID,
+			t.Status,
+			t.Description,
+			t.CreatedAt.Format("2006-01-02 15:04"),
+			t.UpdatedAt.Format("2006-01-02 15:04"),
+		)
+	}
 }
