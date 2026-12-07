@@ -17,10 +17,12 @@ func main() {
 	}
 
 	command := os.Args[1]
+	args := os.Args[2:]
+
 
 	switch command {
 	case "add":
-		fmt.Println("Comando 'add' listo para implementar")
+		handleAddCommand(args)
 	case "list":
 		fmt.Println("Comando 'list' listo para implementar")
 	case "update":
@@ -37,7 +39,8 @@ func main() {
 	}
 }
 
-// printUsage muestra las instrucciones de uso si el usuario ingresa mal los argumentos
+
+
 func printUsage() {
 	fmt.Println("Uso: task-cli <comando> [argumentos]")
 	fmt.Println("\nComandos disponibles:")
