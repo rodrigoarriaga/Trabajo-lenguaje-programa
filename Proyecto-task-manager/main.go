@@ -1,41 +1,49 @@
 package main
 
 import (
+	"bufio"
 	"fmt"
 	"os"
+	"strings"
 )
 
 func main() {
-	if len(os.Args) < 2 {
-		printUsage()
-		return
+	scanner := bufio.NewReader(os.Stdin);
+	var file string = "tasks.json";
+	ultId, err := getLastId(file);
+	if err != nil{
+		fmt.Print("FATAL ERROR: ABORTANDO SISTEMAS, VALIDAR LA EXISTENCIA DEL JSON");
+		os.Exit(0);
 	}
+	for{
+		var opt_string string;
+		fmt.Println("Que opción desea realizar: \nA = Listar\nB = Crear Tarea\nC = Editar Tarea\nE = Eliminar Tarea");
+		fmt.Print("Opcion: ")
+		opt_string, e := scanner.ReadString('\n');
+		if e != nil{
+			fmt.Print("Error en la entrada de datos");
+			break
+		}
+		op_p := strings.ToLower(opt_string);
+		op := strings.TrimSpace(op_p);
+		
 
-	if _, err := loadTasks(); err != nil {
-		fmt.Printf("Error al inicializar el archivo de tareas: %v\n", err)
-		return
-	}
-
-	command := os.Args[1]
-	args := os.Args[2:]
-
-
-	switch command {
-	case "add":
-		handleAddCommand(args)
-	case "list":
-		handleListCommand(args)
-	case "update":
-		fmt.Println("Comando 'update' listo para implementar")
-	case "delete":
-		fmt.Println("Comando 'delete' listo para implementar")
-	case "mark-in-progress":
-		fmt.Println("Comando 'mark-in-progress' listo para implementar")
-	case "mark-done":
-		fmt.Println("Comando 'mark-done' listo para implementar")
-	default:
-		fmt.Printf("Comando desconocido: '%s'\n\n", command)
-		printUsage()
+		switch op {
+			case "a":
+				fmt.Print("Ya va hijo listar")
+			case "b":
+				fmt.Print("Ya va hijo crear")
+			case "c":
+				fmt.Println("Comando 'update' listo para implementar")
+			case "d":
+				fmt.Println("Comando 'delete' listo para implementar")
+			case "mark-in-progress":
+				fmt.Println("Comando 'mark-in-progress' listo para implementar")
+			case "mark-done":
+				fmt.Println("Comando 'mark-done' listo para implementar")
+			default:
+				fmt.Printf("Comando desconocido: '%s'\n\n", op)
+		}
 	}
 }
 
