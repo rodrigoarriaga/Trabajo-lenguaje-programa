@@ -58,7 +58,7 @@ func getDiasAuxiliar(t Task) string {
 	if len(dias) == 0 {
 		return "Sin días asignados"
 	}
-	return strings.Join(dias, "/ ")
+	return strings.Join(dias, " / ")
 }
 func (t Task) show(){
 	fmt.Printf("[%d] %s (%s)\n", t.Id, t.Title, t.Status)
@@ -119,8 +119,118 @@ func addTask(id int, title string, description string, daysitos []int, file stri
 	return t.Id, nil;
 }
 
-func listTasks()
+func listTasks(statusFilter string) error {
+	tasks, err := loadTasks()
+	if err != nil {
+		return err
+	}
 
+	filtro := strings.ToLower(strings.TrimSpace(statusFilter))
+	encontradas := 0
 
+	for _, t := range tasks {
+		estado := strings.ToLower(strings.TrimSpace(t.Status))
+		// Normaliza "to-do", "in-progress", "done"
+		estadoNormalizado := strings.ReplaceAll(estado, "-", "")
+		filtroNormalizado := strings.ReplaceAll(filtro, "-", "")
 
+		if filtro == "" || estado == filtro || estadoNormalizado == filtroNormalizado {
+			t.show()
+			encontradas++
+		}
+	}
 
+	if encontradas == 0 {
+		if filtro == "" {
+			fmt.Println("No hay tareas registradas.")
+		} else {
+			fmt.Printf("No hay tareas con el estado '%s'.\n", statusFilter)
+		}
+	}
+
+	return nil
+}
+
+func findTaskById(id int) (int, Task, error) {
+	tasks, err := loadTasks()
+	if err != nil {
+		return -1, Task{}, err
+	}
+
+	for i, t := range tasks {
+		if t.Id == id {
+			return i, t, nil
+		}
+	}
+
+	return -1, Task{}, fmt.Errorf("no se encontró ninguna tarea con el ID %d", id)
+}
+
+func updateTask(id int, title string, description string, daysitos []int) error {
+	tasks, err := loadTasks()
+	if err != nil {
+		return err
+	}
+
+	indice, _, err := findTaskById(id)
+	if err != nil {
+		return err
+	}
+
+	if title != "" {
+		tasks[indice].Title = title
+	}
+	if description != "" {
+		tasks[indice].Description = description
+	}
+	if daysitos != nil {
+		tasks[indice].Days = daysitos
+	}
+
+	tasks[indice].Updated_at = time.Now()
+
+	return saveTask(tasks)
+}
+
+func deleteTask(id int) error {
+	tasks, err := loadTasks()
+	if err != nil {
+		return err
+	}
+
+	indice, _, err := findTaskById(id)
+	if err != nil {
+		return err
+	}
+	tasks = append(tasks[:indice], tasks[indice+1:]...)
+
+	return saveTask(tasks)
+}
+
+func changeTaskStatus(id int, newStatus string) error {
+	tasks, err := loadTasks()
+	if err != nil {
+		return err
+	}
+
+	indice, _, err := findTaskById(id)
+	if err != nil {
+		return err
+	}
+
+	estadoNormalizado := strings.ToLower(strings.TrimSpace(newStatus))
+	switch estadoNormalizado {
+	case "to-do", "todo":
+		tasks[indice].Status = "To-do"
+	case "in-progress", "inprogress":
+		tasks[indice].Status = "in-progress"
+	case "done":
+		tasks[indice].Status = "done"
+	default:
+		return fmt.Errorf("estado inválido '%s'. Use: To-do, in-progress o done", newStatus)
+	}
+
+	tasks[indice].Updated_at = time.Now()
+
+	return saveTask(tasks)
+}
