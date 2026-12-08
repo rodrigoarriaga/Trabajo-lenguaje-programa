@@ -21,13 +21,10 @@ type Task struct {
 
 
 func saveTasks(tasks []Task) error {
-	
 	data, err := json.MarshalIndent(tasks, "", "  ")
 	if err != nil {
 		return err
 	}
-
-	
 	return os.WriteFile(tasksFile, data, 0644)
 }
 
