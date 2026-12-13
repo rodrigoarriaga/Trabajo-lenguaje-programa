@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gatos · The Cat API</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="barra">
+    <strong> Gatos</strong>
+    <span>
+      <span id="saludo"></span>
+      <button id="salir" class="secundario">Cerrar sesión</button>
+    </span>
+  </header>
+
+  <main class="contenido">
+    <section class="buscador">
+      <input type="search" id="buscar" placeholder="Busca una raza (ej: siamese, bengal, persian)..." autocomplete="off">
+      <button id="aleatorios" class="secundario"> Gatos aleatorios</button>
+    </section>
+
+    <p id="estado" class="mensaje"></p>
+    <section id="resultados" class="rejilla"></section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/gatos.js"></script>
+</body>
+</html>
