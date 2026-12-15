@@ -14,7 +14,6 @@ ALGORITMO = "HS256"
 MINUTOS_DE_SESION = 60
 ITERACIONES = 200_000
 
-# Lee el header "Authorization: Bearer <token>"
 esquema_bearer = HTTPBearer(auto_error=False)
 
 

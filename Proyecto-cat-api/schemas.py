@@ -1,8 +1,6 @@
 from pydantic import BaseModel, EmailStr, Field, field_validator, model_validator
 
 
-# ---------- Lo que RECIBE la API ----------
-
 class RegistroIn(BaseModel):
     nombre: str = Field(min_length=2, max_length=50)
     apellido: str = Field(min_length=2, max_length=50)
@@ -36,8 +34,6 @@ class LoginIn(BaseModel):
     correo: EmailStr
     password: str
 
-
-# ---------- Lo que DEVUELVE la API ----------
 
 class UsuarioOut(BaseModel):
     id: int
