@@ -5,7 +5,7 @@ from config import THE_CAT_API_KEY, THE_CAT_API_URL
 from schemas import ImagenOut, RazaOut
 from security import usuario_actual
 
-# Todas las rutas de este archivo exigen sesión iniciada
+
 router = APIRouter(
     prefix="/api/cats",
     tags=["Gatos (The Cat API)"],

@@ -9,7 +9,7 @@ router = APIRouter(prefix="/api/auth", tags=["Autenticación"])
 
 @router.post("/registro", response_model=UsuarioOut, status_code=status.HTTP_201_CREATED)
 def registrar(datos: RegistroIn):
-    # Las contraseñas iguales, el formato del correo, etc. ya los validó RegistroIn
+    
     correo = datos.correo.lower()
 
     if buscar_usuario_por_correo(correo):
@@ -36,7 +36,7 @@ def registrar(datos: RegistroIn):
 def iniciar_sesion(datos: LoginIn):
     usuario = buscar_usuario_por_correo(datos.correo.lower())
 
-    # El mismo mensaje para "no existe" y "contraseña mala": no revelamos cuál falló
+    
     if usuario is None or not verificar_password(datos.password, usuario["password_hash"]):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,

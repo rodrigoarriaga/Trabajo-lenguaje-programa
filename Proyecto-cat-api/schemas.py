@@ -18,9 +18,12 @@ class RegistroIn(BaseModel):
 
     @field_validator("password")
     @classmethod
-    def password_con_letra_y_numero(cls, valor: str) -> str:
+    def password_segura(cls, valor: str) -> str:
         if not any(c.isalpha() for c in valor) or not any(c.isdigit() for c in valor):
             raise ValueError("La contraseña debe tener al menos una letra y un número")
+        
+        if not any(not c.isalnum() and not c.isspace() for c in valor):
+            raise ValueError("La contraseña debe tener al menos un carácter especial")
         return valor
 
     @model_validator(mode="after")
