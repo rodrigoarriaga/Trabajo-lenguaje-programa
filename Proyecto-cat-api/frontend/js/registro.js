@@ -13,7 +13,7 @@ form.addEventListener("submit", async (evento) => {
     confirmar_password: document.getElementById("confirmar").value,
   };
 
-  // Validación rápida en el navegador (el backend vuelve a validar todo)
+
   if (Object.values(datosForm).some((valor) => !valor)) {
     mostrarMensaje(mensaje, "Completa todos los campos");
     return;

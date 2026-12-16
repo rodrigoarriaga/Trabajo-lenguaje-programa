@@ -51,16 +51,9 @@ class TokenOut(BaseModel):
     usuario: UsuarioOut
 
 
-class RazaOut(BaseModel):
-    id: str | None = None
-    nombre: str | None = None
-    origen: str | None = None
-    temperamento: str | None = None
+class CodigoHttpOut(BaseModel):
+    codigo: int
+    nombre: str
     descripcion: str | None = None
-    esperanza_vida: str | None = None
-    imagen: str | None = None
-
-
-class ImagenOut(BaseModel):
-    id: str
+    imagen: str
     url: str

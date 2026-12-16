@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
 from database import crear_tablas
-from routers import auth, cats
+from routers import auth, httpcat
 
 
 @asynccontextmanager
@@ -22,7 +22,7 @@ app = FastAPI(
 )
 
 app.include_router(auth.router)
-app.include_router(cats.router)
+app.include_router(httpcat.router)
 
 
 @app.get("/api/salud", tags=["General"])
